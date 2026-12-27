@@ -22,7 +22,7 @@ climate:
   wind:
     dominant_direction: "N"
     speed_m_s_range: [3.0, 11.0]
-    gust_character: "從北側敗兵殿方向吹來的乾冷風。風一大，柱頂垂下的鐵鍊就會擺盪互撞，整片冰原跟著響起一陣長長的叮噹聲。"
+    gust_character: "從北側吹來的乾冷風。風一大，柱頂垂下的鐵鍊就會擺盪互撞，整片冰原跟著響起一陣長長的叮噹聲。"
   weather_cycle:
     - state: cold_clear
       probability: 0.40
@@ -35,7 +35,7 @@ lighting:
   sky_dome_ceiling_height_m: 330
   sunlight_kelvin_noon: 6200
   sunset_kelvin: 2600
-  night_ambient_source: "星幕冷光穿過四柱的冰層，在冰原上投下淡藍色的光斑；爐心鎮上空的爐心石是整層唯一的暖色光源，遠在柱腳也看得見；劍柱下另有守墓人小屋的一盞燈。"
+  night_ambient_source: "星幕冷光穿過四柱的冰層，在冰原上投下淡藍色的光斑；爐心鎮上空的爐心石是整層最亮的暖色光源，遠在柱腳也看得見；劍柱下另有守墓人小屋的一盞燈。"
   steel_castle_visibility: "第七幕鋼鐵可見度約 65%。四柱整根都是永恆冰晶，直接撐住第 70 層底盤；看得見的鋼鐵集中在頭頂的底盤桁架，鐵鍊從桁架間垂下。血色暮光時，冰柱會整根轉成暗紅色。"
 
 sensory_details:
@@ -53,7 +53,7 @@ sensory_details:
       intensity: 0.7
       note: "熱鐵、煤灰與融雪的水氣，是走進鎮門後第一個聞到的味道。"
   tactile_surfaces:
-    - material: "永恆冰晶（四柱與敗兵殿地面）"
+    - material: "永恆冰晶（四柱）"
       friction: 0.12
       temperature_feel: "隔著手套也凍得發痛，碰久了會有一點黏手的錯覺"
       footstep_feedback: "清脆而空洞，衝刺後要多滑一段才停得下來"
@@ -72,4 +72,4 @@ sensory_details:
   soundscape_layers:
     ambient_bed: "持續的風聲，以及遠方鐵鍊互撞的叮噹聲。除此之外幾乎沒有聲音，刻意營造孤獨感。"
     midground_events: ["冰層熱脹冷縮時從柱子深處傳來的低沉碎裂聲", "風雪中某把兵器被吹得輕輕震動的嗡鳴", "遊蕩兵鎧巡邏時盔甲關節結冰摩擦的嘎吱聲與沉重腳步", "遠方霜鬃狼群此起彼落的長嚎", "冰原熊拍碎冰面的悶響", "霜鈴在劍柱下擦拭冰面的規律摩擦聲"]
-    spatial_acoustics: "冰原開闊，聲音傳得很遠卻沒有回音；靠近四柱時，冰層與兵器會讓聲音產生細碎的金屬殘響；敗兵殿內是長而冷的冰室殘響。"
+    spatial_acoustics: "冰原開闊，聲音傳得很遠卻沒有回音；靠近四柱時，冰層與兵器會讓聲音產生細碎的金屬殘響。"
