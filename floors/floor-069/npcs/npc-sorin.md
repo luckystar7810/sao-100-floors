@@ -9,9 +9,9 @@ home_location: "劍柱腳下的守墓人小屋"
 faction_or_guild: "無所屬"
 is_ai_npc: true
 ai_assisted: true
-ai_role: "身分、故事與外觀由層主決定並定案；人格卡文字與作息時段由 Claude 依既有設定草擬，已由層主審校（2026-12-27）；之後新增的夜晚作息待層主審校"
+ai_role: "身分、故事與外觀由層主決定並定案；人格卡文字與作息時段由 Claude 依既有設定草擬，已由層主審校（2026-12-27）"
 human_curator: "@luckystar7810"
-human_reviewed: false
+human_reviewed: true
 ---
 
 # 🧑‍🎨 人物檔案：霜鈴（Sorin）
@@ -63,7 +63,7 @@ human_reviewed: false
 
 ## 4. AI NPC 人格卡
 
-整張人格卡是依既有設定草擬的，已由層主審校（2026-12-27）。之後依 The Seed 格式調整欄位，新增的 `night` 待層主審校。
+整張人格卡是依既有設定草擬的，已由層主審校（2026-12-27）。同日依 The Seed 格式調整欄位，新增的 `night` 也已由層主審校。
 
 ```yaml
 persona:
