@@ -1,8 +1,7 @@
 // Floor 069 · MIT · AI-assisted · @luckystar7810
 // 狼窩山洞：den_build.py 的模型。模型座標：原點在洞口中央的地面，u 往右、v 往洞外（洞裡是負的）。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { glb } from './f069_files.js';
 import { SUN, HAZE, common } from './ice_burst.js';
 import { litByMap } from './hearth_lit.js';
 const D = './models/f069_arch_wolfden';
@@ -13,7 +12,7 @@ const inPoly = (P, u, v) => { let k = false; for (let i = 0, j = P.length - 1; i
 
 /** x、z、y 是洞口中央的地面，yaw 是洞口朝向（group.rotation.y）。env 可以傳入戶外的環境貼圖。 */
 export async function addDen(renderer, scene, { x = 0, z = 0, y = 0, yaw = 0, env } = {}) {
-  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const [model, col] = await Promise.all(['.glb', '_col.glb'].map(e => loader.loadAsync(D + e).then(g => g.scene)));
+  const [model, col] = await Promise.all(['.glb', '_col.glb'].map(e => glb(D + e).then(g => g.scene)));
   const group = new THREE.Group(); group.position.set(x, y, z); group.rotation.y = yaw; group.add(model); scene.add(group); group.updateMatrixWorld(true);
   const flat = c => { const s = new THREE.Scene(); s.background = new THREE.Color(...c); return new THREE.PMREMGenerator(renderer).fromScene(s).texture; }, day = env || flat([.27, .31, .36]);
   const inv = { value: group.matrixWorld.clone().invert() }, sun = { value: SUN };

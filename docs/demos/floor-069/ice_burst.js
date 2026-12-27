@@ -4,7 +4,7 @@
 // 兵器：每根柱子一類（刀、槍、劍、斧各十種），開頁時算好位置。110 公尺外每把 2 個三角面，26～110 公尺照輪廓 10 面，更近逐把換成精細模型。越遠畫越少、越寬，避免閃爍。
 // renderer 要開 stencil: true。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { glb } from './f069_files.js';
 // places：每根的 { x, z, ry, kind }，kind 是 blade、spear、sword、axe。每根在自己的座標系裡算，鏡頭和太陽先換算過去，所以不受朝向影響。
 export const SUN = new THREE.Vector3(.62, .55, .42).normalize(), HAZE = { value: .0003 };  // HAZE：每公尺的霧
 /** 陰天的程度，0 晴、1 陰。頁面寫 <html data-sky="overcast"> 就是陰天；沒寫的（冰柱檢查頁）維持晴天。 */
@@ -26,7 +26,7 @@ const snow = new THREE.Mesh(new THREE.CircleGeometry(1600, 96).rotateX(-Math.PI 
   fragmentShader: common + `varying vec3 w; void main(){ vec3 d = w-cameraPosition; float n = length(d), r = length(w.xz); vec3 c = mix(vec3(.16,.30,.52), vec3(.50,.58,.68), smoothstep(20.,170.,r)); gl_FragColor = vec4(haze(c,n,d/n),1.); ${out} }` })); scene.add(snow); }
 
 export async function createIceBursts(renderer, scene, cam, { data: D = './models/', showIce = true, weapons: W = './models/', places = [{ x: 0, z: 0, ry: 0, kind: 'sword' }] } = {}) {
-const L = new GLTFLoader(), T = new THREE.TextureLoader(), json = u => fetch(u).then(r => r.json()), [lods, far0, shape, map, orm] = await Promise.all([L.loadAsync(D + 'weapons_lod.glb'), json(D + 'weapons_far.json'), json(D + 'main.json'), T.loadAsync(W + 'trim_base.webp'), T.loadAsync(W + 'trim_orm.png')]), shapes = [...new Set(places.map(p => p.kind || 'sword'))], bursts = Object.fromEntries(await Promise.all(shapes.map(async k => [k, await L.loadAsync(D + `burst_${k}.glb`)])));
+const T = new THREE.TextureLoader(), json = u => fetch(u).then(r => r.json()), [lods, far0, shape, map, orm] = await Promise.all([glb(D + 'weapons_lod.glb'), json(D + 'weapons_far.json'), json(D + 'main.json'), T.loadAsync(W + 'trim_base.webp'), T.loadAsync(W + 'trim_orm.png')]), shapes = [...new Set(places.map(p => p.kind || 'sword'))], bursts = Object.fromEntries(await Promise.all(shapes.map(async k => [k, await glb(D + `burst_${k}.glb`)])));
 for (const t of [map, orm]) { t.flipY = false; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 4; } map.colorSpace = THREE.SRGBColorSpace;
 // ---- 冰：主柱和外圍冰晶共用同一套顏色。body 是冰裡面的深色，shell 是晶面的反光和白霜，veil 是晶面蓋住裡面多少
 const ice = `

@@ -2,8 +2,7 @@
 // 爐心鎮：熔爐塔、大廳、爐心石、圍牆、轉移門和 7 棟特色建築（遊戲版模型），加上廣場、道路和 17 棟民房（五種外形重複擺）。
 // 配置來自 f069_town_layout.json（town_layout.py 產生）。模型原點是塔中心，也就是樓層中心。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { glb } from './f069_files.js';
 import { SUN, HAZE, OVER, common } from './ice_burst.js';
 import { litByMap, flicker } from './hearth_lit.js';
 import { addPaving } from './f069_ground.js';
@@ -36,8 +35,7 @@ export function wallPlan(roads) {
 }
 
 export async function addTown(renderer, scene) {
-  const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-  const [plan, heart, tower, hall, towerCol, tavern, tavernCol, wall, dais, depot, depotCol, homes] = await Promise.all([fetch('./f069_town_layout.json').then(r => r.json()), ...FILES.map(f => loader.loadAsync(f + '.glb').then(g => g.scene))]), extra = await Promise.all(SHOPS.flatMap(([k]) => [k, k + '_col']).map(k => loader.loadAsync(`${T}arch_${k}.glb`).then(g => g.scene)));
+  const [plan, heart, tower, hall, towerCol, tavern, tavernCol, wall, dais, depot, depotCol, homes] = await Promise.all([fetch('./f069_town_layout.json').then(r => r.json()), ...FILES.map(f => glb(f + '.glb').then(g => g.scene))]), extra = await Promise.all(SHOPS.flatMap(([k]) => [k, k + '_col']).map(k => glb(`${T}arch_${k}.glb`).then(g => g.scene)));
   const env = c => { const s = new THREE.Scene(); s.background = new THREE.Color(...c); return new THREE.PMREMGenerator(renderer).fromScene(s).texture; }, day = env(OVER ? [.27, .31, .36] : [.34, .46, .62]), dusk = env([.10, .20, .25]);
   // 每個模型自己的材質：室內和室外用不同的改法，同一個材質兩邊都用時要複製。燈光圖的主要光源換成世界座標
   const dress = (g, inside) => { g.updateMatrixWorld(true); const made = new Map(); g.traverse(o => { if (!o.isMesh) return; const src = o.material; let m = made.get(src);

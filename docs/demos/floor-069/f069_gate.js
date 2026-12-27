@@ -2,7 +2,7 @@
 // 往第 70 層的冰晶座檯：六角冰柱拼成的平台、中央有凹槽的冰座、四座兵器巨石（gate_stones.py），和放入冰鑰後長出來的冰晶階梯。
 // 座標：以座檯中心為原點，x 東、z 南。階梯的角度從正南起算，越往上角度越大。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { glb } from './f069_files.js';
 import { SUN, HAZE, common, out } from './ice_burst.js';
 import { WILD, heightAt } from './f069_terrain.js';
 import { MAPS } from './f069_ground.js';
@@ -61,8 +61,8 @@ export async function addGate(scene) {
   for (let g = 0; g < 15; g++) { const th = g / 15 * TAU + .1, off = Math.abs(Math.atan2(Math.sin(th - OPENING), Math.cos(th - OPENING))), diag = Math.abs(((th / (Math.PI / 2)) % 1) - .5) * Math.PI / 2; if (off < .42 || diag < .2) continue; const r = 16.4 + rnd() * 1.4, x = Math.sin(th) * r, z = Math.cos(th) * r, big = 2.6 + rnd() * 3.2; blocks.push([x, z, .95]);
     for (let k = 0; k < 7; k++) { const a = rnd() * TAU, q = k ? .35 + rnd() * .8 : 0, l = k ? big * (.3 + rnd() * .45) : big; S.crystal([x + Math.sin(a) * q, -.5, z + Math.cos(a) * q], [Math.sin(a) * q * .5 + Math.sin(th) * .22, 1, Math.cos(a) * q * .5 + Math.cos(th) * .22], l + .5, .16 + l * .085); } }
   // 四座巨石，站在自己那根柱子的方向，平的一面對著北側入口；腳邊有小冰晶
-  const glb = await new GLTFLoader().loadAsync(new URL('./models/f069_prop_gate_stones.glb', import.meta.url).href), stone = stoneMat(), lods = [];
-  KINDS.forEach((k, i) => { const [px, pz] = WILD.pillars[i], th = Math.PI / 4 * [3, 1, 7, 5][i], r = 21.5, x = Math.sin(th) * r, z = Math.cos(th) * r, y = heightAt(GX + x, GZ + z) - GY; const o = new THREE.Group(); for (const t of ['', '_far']) { const m = glb.scene.getObjectByName(k + t), g = (m.isMesh ? m : m.children[0]).geometry; if (!g.attributes.normal) g.computeVertexNormals(); const q = new THREE.Mesh(g, stone); o.add(q); } o.position.set(x, y, z); o.rotation.set((ho(i, 1) - .5) * .07, [-.28, .28, -.28 + Math.PI, .28 + Math.PI][i], (ho(i, 2) - .5) * .09, 'YXZ'); o.scale.setScalar(1.12); G.add(o); lods.push(o); blocks.push([x, z, 1.7]); void px; void pz;
+  const file = await glb('./models/f069_prop_gate_stones.glb'), stone = stoneMat(), lods = [];
+  KINDS.forEach((k, i) => { const [px, pz] = WILD.pillars[i], th = Math.PI / 4 * [3, 1, 7, 5][i], r = 21.5, x = Math.sin(th) * r, z = Math.cos(th) * r, y = heightAt(GX + x, GZ + z) - GY; const o = new THREE.Group(); for (const t of ['', '_far']) { const m = file.scene.getObjectByName(k + t), g = (m.isMesh ? m : m.children[0]).geometry; if (!g.attributes.normal) g.computeVertexNormals(); const q = new THREE.Mesh(g, stone); o.add(q); } o.position.set(x, y, z); o.rotation.set((ho(i, 1) - .5) * .07, [-.28, .28, -.28 + Math.PI, .28 + Math.PI][i], (ho(i, 2) - .5) * .09, 'YXZ'); o.scale.setScalar(1.12); G.add(o); lods.push(o); blocks.push([x, z, 1.7]); void px; void pz;
     for (let n = 0; n < 9; n++) { const a = rnd() * TAU, q = 1.1 + rnd() * 1.1, l = .5 + rnd() * 1.5; S.crystal([x + Math.sin(a) * q, y - .4, z + Math.cos(a) * q], [Math.sin(a) * .35, 1, Math.cos(a) * .35], l + .4, .09 + l * .10); } });
   // 冰座：六角、上寬下窄，中央一個四方的尖底凹槽
   { const H = TOP + 1.12, ring = (s, y) => Array.from({ length: 6 }, (_, k) => [Math.sin(k / 6 * TAU) * s, y, Math.cos(k / 6 * TAU) * s]), L = [ring(.86, TOP - .1), ring(.66, TOP + .30), ring(.60, TOP + .72), ring(.80, H - .10), ring(.76, H)]; for (let j = 0; j < 4; j++) for (let k = 0; k < 6; k++) { const n = (k + 1) % 6; S.tri(L[j][k], L[j + 1][k], L[j][n], [0, 0, 0], .3); S.tri(L[j][n], L[j + 1][k], L[j + 1][n], j === 3 ? [1, 1, 1] : [0, 0, 0], .3); }

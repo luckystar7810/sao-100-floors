@@ -2,8 +2,7 @@
 // 主角霜鈴（Sorin）：模型、上色、描邊、投影、會晃的布和頭髮。動作在 f069_motion.js，布料在 char_rig.js（和檢視頁共用）。
 // 上色和描邊的算法來自檢視頁 neon_head_view.html（層主確認過的樣子），改了要兩邊一起改。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { glb } from './f069_files.js';
 import { CharRig } from './char_rig.js';
 import { Motion } from './f069_motion.js';
 const LOOK = { neon_face: [[.90, .655, .61], [.40, .12, .08], .42, .012, .0006], neon_eye: [[.78, .66, .74], [0, 0, 0], .42, .012, 0] }, KIND = ['neon_face', 'neon_hair', 'neon_cloth', 'neon_eye', 'neon_arm', 'neon_body'], { clamp } = THREE.MathUtils;
@@ -40,7 +39,7 @@ const line = `uniform vec3 c, amb; uniform sampler2D map, ctl; uniform float two
 // 衣服：pace 最多當成每秒前進幾公尺；walk／run 走路、跑步時迎面的風；soft 長斗篷比別的布多吃幾倍的風、wave 波浪多大；fall 下墜時往上托的氣流（乘上下墜速度）和上限；rise 上下起伏傳給布的比例和上限；turn 每秒最多轉幾弧度才算「甩」；lost 布離原位幾度算掛住、wait 掛住多久就重新垂好；idle 站著不動時，離垂好的樣子幾度就算掛住
 export const CLOTH = { pace: 1.4, walk: 1.1, run: 1.7, soft: 3.4, wave: .0011, fall: .9, fallMax: 2.6, rise: .1, riseMax: .3, turn: 2.5, lost: 100, wait: .25, idle: 40 }, CLOTHES = ['skirt', 'panel', 'tail', 'cape', 'lock', 'braid'];
 export async function addHero(renderer, scene, sun) {
-  const g = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(new URL('./models/f069_char_sorin.glb', import.meta.url).href), root = new THREE.Group(), body = g.scene; root.name = 'hero'; root.add(body); root.updateMatrixWorld(true);
+  const g = await glb('./models/f069_char_sorin.glb'), root = new THREE.Group(), body = g.scene; root.name = 'hero'; root.add(body); root.updateMatrixWorld(true);
   const rig = new CharRig(body), base = rig.base.getWorldScale(new THREE.Vector3()).x; body.position.y -= new THREE.Vector3(0, rig.data.floor, 0).applyMatrix4(rig.base.matrixWorld).y; root.updateMatrixWorld(true); const motion = new Motion(g, rig), pull = new THREE.Vector3(), wind = new THREE.Vector3();
   // 臉的陰影圖是用檢視頁的大小量的（下巴在 1.455），先把模型換算過去
   let chin = null; body.traverse(o => { if (o.userData.chin) chin = o.userData; }); const view = new THREE.Matrix4(); { const m = new THREE.Matrix4().copy(body.matrixWorld).invert(); if (chin) view.makeScale(1 / chin.scale, 1 / chin.scale, 1 / chin.scale).setPosition(0, 1.455 - chin.chin / chin.scale, 0).multiply(m); } const head0 = view.multiply(rig.B.head.matrixWorld), inv = new THREE.Matrix4();

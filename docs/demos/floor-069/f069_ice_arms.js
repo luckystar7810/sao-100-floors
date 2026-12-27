@@ -1,9 +1,9 @@
 // Floor 069 · MIT · AI-assisted · @luckystar7810
 // 冰封的兵器：沉睡湖底和冰裂谷壁上共用。模型是四根冰柱那批 weapons_lod.glb，每把約 100 或 700 面。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { glb } from './f069_files.js';
 import { SUN, HAZE, common, out } from './ice_burst.js';
-let file; const load = () => file ??= new GLTFLoader().loadAsync('./models/weapons_lod.glb');
+let file; const load = () => file ??= glb('./models/weapons_lod.glb');
 /** list：[{ name:'axe_01_crescent', m:Matrix4 }]；deep：冰面高度，低於它的越深越藍（不在冰下就不給）。 */
 export async function addArms(scene, list, { deep = null, lod = 1 } = {}) {
   const g = await load(), group = new THREE.Group(), by = {}; for (const a of list) (by[a.name] ??= []).push(a.m);

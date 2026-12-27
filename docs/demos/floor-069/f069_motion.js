@@ -8,6 +8,7 @@ import * as THREE from 'three';
 const Q = THREE.Quaternion, V = THREE.Vector3, { clamp, lerp, smoothstep: ss } = THREE.MathUtils, UP = .05, wrap = u => u - Math.floor(u);
 // 重力不寫死：動作檔裡的跳躍可能飄得比較久，所以用動作檔的高度和騰空時間反推（this.G）。UP：離地那一刻，重心比落地時高多少公尺
 const SETTLE = .075;      // 差距減半要幾秒
+export const HIGH = 1.45;      // 平地跳躍的高度是動作檔的幾倍（層主 2026-12-27：再高一點）。滯空時間不變，所以重力會跟著變大
 export const FALL = { g: 16, from: .85, to: 1.3, top: 32 };      // 從高處落下：重力加大到多少、從平地跳躍時間的幾倍開始加、幾倍加完、最快每秒幾公尺（層主 2026-12-27：長距離下墜要快一點）
 export const PUSH = { walk: .20, run: .27, fast: [1.7, 2.2], max: .24, end: .5 };      // 起跳前最後一步：踩到步伐的哪裡才離地（走、跑）、最快每秒幾輪（走、跑）、最久幾秒、離地那一刻還剩多少速度
 export class Motion {
@@ -15,7 +16,7 @@ export class Motion {
     this.rig = rig; const D = rig.data, C = D.clips; this.names = Object.keys(rig.B).filter(n => !rig.chain.has(n) && !D.drivers.some(d => d.bone === n)); this.N = this.names.length; this.ix = Object.fromEntries(this.names.map((n, i) => [n, i]));
     this.scale = rig.base.getWorldScale(new V()).x;
     this.clips = {}; for (const k of ['walk', 'run', 'jump', 'jump_r']) this.clips[k] = gltf.animations.find(a => a.name === k).tracks.map(t => { const i = t.name.lastIndexOf('.'), rot = t.name.slice(i + 1) === 'quaternion', b = t.name.slice(0, i); return b in this.ix && (rot || b === 'hips') ? { i: rot ? this.ix[b] * 4 : this.N * 4, rot, f: t.createInterpolant(new Float32Array(rot ? 4 : 3)) } : null; }).filter(Boolean);
-    this.walk = C.walk; this.run = C.run; [this.ta, this.tl] = C.jump.air; this.end = C.jump.sec; const T = this.T = this.tl - this.ta, h = C.jump.high; this.G = ((Math.sqrt(2 * h) + Math.sqrt(2 * (h + UP))) / T) ** 2; const g = this.G / this.scale; this.v0 = Math.sqrt(2 * g * C.jump.high / this.scale); this.g = g; this.sink = (this.v0 * T - .5 * g * T * T) / T;      // 動作檔裡騰空的高度。遊戲自己算高度，所以要從姿勢裡扣掉
+    this.walk = C.walk; this.run = C.run; [this.ta, this.tl] = C.jump.air; this.end = C.jump.sec; const T = this.T = this.tl - this.ta, h = C.jump.high, G = h => ((Math.sqrt(2 * h) + Math.sqrt(2 * (h + UP))) / T) ** 2; this.G = G(h * HIGH); const g = G(h) / this.scale; this.v0 = Math.sqrt(2 * g * C.jump.high / this.scale); this.g = g; this.sink = (this.v0 * T - .5 * g * T * T) / T;      // 動作檔裡騰空的高度。遊戲自己算高度，所以要從姿勢裡扣掉
     this.VY = this.G * T / 2; const z = () => new Float32Array(this.N * 4 + 3); [this.a, this.b, this.c, this.d, this.now, this.last, this.next] = Array.from({ length: 7 }, z); this.off = new Float32Array(this.N * 3 + 3); this.vel = new Float32Array(this.N * 3 + 3);
     this.idle = z(); const I = D.poses.idle; this.names.forEach((n, i) => (I.q[n] || [0, 0, 0, 1]).forEach((v, k) => this.idle[i * 4 + k] = v)); rig.B.hips.rest.clone().add(new V(...I.move)).toArray(this.idle, this.N * 4);
     const R = rig.B; this.floor = D.floor - (rig.restPos.hips.y - R.hips.rest.y);      // 地板在骨盆那一層座標裡的高度（根骨頭本身有高度，要扣掉，不然腳會浮起來）

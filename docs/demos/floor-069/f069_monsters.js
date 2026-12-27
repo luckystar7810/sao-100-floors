@@ -2,8 +2,7 @@
 // 第 69 層的野外怪物：霜鬃狼、冰原熊、遊蕩兵鎧。數量和位置照 floors/floor-069/README.md 的「野外生態鏈」。
 // 行為：在自己的地盤閒晃 → 看到玩家就追 → 靠近就攻擊 → 追太遠就回去。進不了鎮上（圍牆外 7 公尺就停）。目前只有動作，沒有傷害數值。
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { glb } from './f069_files.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { SUN, HAZE, common } from './ice_burst.js';
 import { R, PILLARS, groundH } from './f069_world.js';
@@ -40,7 +39,7 @@ export function roster() {
 }
 
 export async function addMonsters(scene, { env } = {}) {
-  const L = new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder); const all = Object.keys(KIND), [arms, blades, ...got] = await Promise.all([L.loadAsync('./models/weapons_lod.glb'), L.loadAsync('./models/f069_prop_weapons.glb'), ...all.map(k => L.loadAsync(`${M}${k}.glb`).catch(() => null))]), names = all.filter((k, i) => got[i]), models = got.filter(Boolean);   // 還沒做好的怪物先略過
+  const all = Object.keys(KIND), [arms, blades, ...got] = await Promise.all([glb('./models/weapons_lod.glb'), glb('./models/f069_prop_weapons.glb'), ...all.map(k => glb(`${M}${k}.glb`).catch(e => (console.warn(`怪物 ${k} 沒有載入`, e), null)))]), names = all.filter((k, i) => got[i]), models = got.filter(Boolean);   // 還沒做好的怪物先略過
   const dress = m => { m.envMap = env ?? null; m.envMapIntensity = .9; m.onBeforeCompile = s => { s.uniforms.sun = { value: SUN }; s.uniforms.hz = HAZE; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + common).replace('#include <opaque_fragment>', '#include <opaque_fragment>\n gl_FragColor.rgb = haze(gl_FragColor.rgb, length(vViewPosition), normalize((vec4(-vViewPosition, 0.)*viewMatrix).xyz));'); }; m.customProgramCacheKey = () => 'monster'; return m; };
   const src = Object.fromEntries(names.map((k, i) => { models[i].scene.traverse(o => { if (o.isMesh) { dress(o.material); o.frustumCulled = false; } }); return [k, models[i]]; }));
   let steel; blades.scene.traverse(o => { if (o.isMesh) steel ??= dress(o.material.clone()); }); steel.color.set(0xc4d6e6); steel.roughness = Math.min(1, steel.roughness * 1.1);
