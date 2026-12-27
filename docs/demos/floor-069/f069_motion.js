@@ -9,7 +9,7 @@ const Q = THREE.Quaternion, V = THREE.Vector3, { clamp, lerp, smoothstep: ss } =
 // 重力不寫死：動作檔裡的跳躍可能飄得比較久，所以用動作檔的高度和騰空時間反推（this.G）。UP：離地那一刻，重心比落地時高多少公尺
 const SETTLE = .075;      // 差距減半要幾秒
 export const FALL = { g: 16, from: .85, to: 1.3, top: 32 };      // 從高處落下：重力加大到多少、從平地跳躍時間的幾倍開始加、幾倍加完、最快每秒幾公尺（層主 2026-12-27：長距離下墜要快一點）
-export const PUSH = { walk: .20, run: .27, fast: 2.2, max: .24, end: .5 };      // 起跳前最後一步：踩到步伐的哪裡才離地（走、跑）、最快每秒幾輪、最久幾秒、離地那一刻還剩多少速度
+export const PUSH = { walk: .20, run: .27, fast: [1.7, 2.2], max: .24, end: .5 };      // 起跳前最後一步：踩到步伐的哪裡才離地（走、跑）、最快每秒幾輪（走、跑）、最久幾秒、離地那一刻還剩多少速度
 export class Motion {
   constructor(gltf, rig) {
     this.rig = rig; const D = rig.data, C = D.clips; this.names = Object.keys(rig.B).filter(n => !rig.chain.has(n) && !D.drivers.some(d => d.bone === n)); this.N = this.names.length; this.ix = Object.fromEntries(this.names.map((n, i) => [n, i]));
@@ -54,7 +54,7 @@ export class Motion {
   tick(dt, speed, ground = 0, bank = 0) {
     let S = this.S; const go = speed > 1; this.gv += (clamp(ground / Math.max(dt, 1e-4), -25, 25) - this.gv) * -Math.expm1(-dt * 10); this.want -= dt; this.time += dt; this.dip += dt; S.s += (speed - S.s) * -Math.expm1(-dt * 14); const e = -Math.expm1(-dt * 9); S.r += (ss(S.s, 4.9, 9) - S.r) * e; if (S.mode !== 'push') S.m += (clamp(S.s / 1.2, 0, 1) - S.m) * -Math.expm1(-dt * (go ? 13 : 9)); this.bank += (bank - this.bank) * e;
     if (this.want > 0 && (S.mode === 'ground' || (S.mode === 'land' && S.t > this.tl + .22))) { this.want = 0;
-      if (go && S.mode === 'ground') { const foot = this.front(), u = wrap(S.u + (foot === 'L' ? 0 : .5)), N = PUSH, up = lerp(N.walk, N.run, S.r); let du = wrap(up - u); if (du > .8) du = .02; const D = clamp(du / N.fast, .06, N.max), S2 = { ...S, mode: 'push', foot, t: 0, D, u0: S.u, du, m0: Math.min(this.rate(S) * D, du * 2.5) }; this.S = S = S2; this.dip = 0; this.dipK = .045; this.dipT = D; }      // 腳步加快一點，讓前腳踩穩、身體越過去，再蹬地
+      if (go && S.mode === 'ground') { const foot = this.front(), u = wrap(S.u + (foot === 'L' ? 0 : .5)), N = PUSH, up = lerp(N.walk, N.run, S.r); let du = wrap(up - u); if (du > .8) du = .02; const D = clamp(du / lerp(...N.fast, S.r), .06, N.max), S2 = { ...S, mode: 'push', foot, t: 0, D, u0: S.u, du, m0: Math.min(this.rate(S) * D, du * 2.5) }; this.S = S = S2; this.dip = 0; this.dipK = .045; this.dipT = D; }      // 腳步加快一點，讓前腳踩穩、身體越過去，再蹬地
       else { this.switchTo({ ...S, mode: 'crouch', t: .08, mirror: false }); S = this.S; } }
     this.advance(S, dt);
     if (S.mode === 'push' && S.t >= S.D) this.takeoff(S.foot, true);
