@@ -1,6 +1,6 @@
-# 全感官環境規格（Sensory Environment Spec v0.1）
+# 全感官環境規格（Sensory Environment Spec v0.2）
 # 第 069 層：敗兵殿 — 爐心鎮與鍊鳴冰原
-# v0.1 原型參數，待實機調校。
+# v0.2 原型參數，待實機調校。
 floor: 69
 zone_id: "floor-069-hearthcore-and-icefield"
 zone_name: "爐心鎮與鍊鳴冰原"
@@ -24,12 +24,14 @@ climate:
     speed_m_s_range: [3.0, 11.0]
     gust_character: "從北側吹來的乾冷風。風一大，柱頂垂下的鐵鍊就會擺盪互撞，整片冰原跟著響起一陣長長的叮噹聲。"
   weather_cycle:
-    - state: cold_clear
+    - state: overcast
       probability: 0.40
+    - state: cold_clear
+      probability: 0.20
     - state: diamond_dust
-      probability: 0.35
+      probability: 0.20
     - state: blizzard
-      probability: 0.25
+      probability: 0.20
 
 lighting:
   sky_dome_ceiling_height_m: 330

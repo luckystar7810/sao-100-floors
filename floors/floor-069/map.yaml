@@ -36,7 +36,7 @@ landmarks:
     top_z: 81.2
     diameter_m: 43
     status: "approved"
-    note: "八角塔，底層大廳是第 68 層上來的階梯口，北側是熔爐與鍛造區，二樓是裝備店；南面大門通往廣場"
+    note: "八角塔，底層大廳是第 68 層上來的階梯口，北側是熔爐，西側是鍛造區，二樓是裝備店；南面大門通往廣場"
   - id: "hearthstone_core"
     name_zh: "爐心石與鐵圈"
     kind: "landmark"
@@ -116,9 +116,9 @@ landmarks:
   - id: "wolf_mountain"
     name_zh: "狼山主峰"
     kind: "mountain"
-    x: -1130
-    y: -480
-    floor_z: 162
+    x: -1107
+    y: -473
+    floor_z: 195
     status: "rough"
     note: "四座岩峰的主峰，狼洞在半山腰"
   - id: "wolf_den"
@@ -179,7 +179,7 @@ maze:
   entrances:
     - { name: "主入口（朝爐心鎮）", x: 602, y: 652, path_length_m: 598 }
     - { name: "側入口", x: 1172, y: 703, path_length_m: 586 }
-  landmarks:   # path_left_m：走對的話離刀柱還有多遠
+  landmarks:   # path_left_m：走對的話離迷宮出口（離柱心 150 m）還有多遠
     - { name: "石碑：一道刀痕", x: 1018, y: 723, floor_z: 43, path_left_m: 754 }
     - { name: "石像：披斗篷的人", x: 544, y: 915, floor_z: 37, path_left_m: 745 }
     - { name: "冰晶：獨柱", x: 808, y: 664, floor_z: 44, path_left_m: 686 }
