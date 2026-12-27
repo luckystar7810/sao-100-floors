@@ -38,7 +38,7 @@ lighting:
   sunlight_kelvin_noon: 6200
   sunset_kelvin: 2600
   night_ambient_source: "星幕冷光穿過四柱的冰層，在冰原上投下淡藍色的光斑；爐心鎮上空的爐心石是整層最亮的暖色光源，遠在柱腳也看得見；劍柱下另有守墓人小屋的一盞燈。"
-  steel_castle_visibility: "第七幕鋼鐵可見度約 65%。四柱整根都是永恆冰晶，直接撐住第 70 層底盤；看得見的鋼鐵集中在頭頂的底盤桁架，鐵鍊從桁架間垂下。血色暮光時，冰柱會整根轉成暗紅色。"
+  steel_castle_visibility: "第七幕鋼鐵可見度約 65%。四柱整根都是永恆冰晶，直接撐住第 70 層底盤；看得見的鋼鐵集中在頭頂的底盤桁架，鐵鍊從柱頂垂下。血色暮光時，冰柱會整根轉成暗紅色。"
 
 sensory_details:
   olfactory_scents:
