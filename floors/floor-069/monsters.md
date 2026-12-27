@@ -2,9 +2,9 @@
 floor: 69
 title: "第 69 層野外怪物"
 ai_assisted: true
-ai_role: "怪物種類與分布由層主決定；習性、數量與動作由 Claude 依試走版整理，待層主逐字審校"
+ai_role: "怪物種類與分布由層主決定；習性、數量與動作由 Claude 依試走版整理，已由層主審校（2026-12-27）"
 human_curator: "@luckystar7810"
-human_reviewed: false
+human_reviewed: true
 ---
 
 # 第 69 層野外怪物（Floor 69 Monsters v0.2）

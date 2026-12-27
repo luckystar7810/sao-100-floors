@@ -2,9 +2,9 @@
 floor: 69
 title: "第 69 層地圖物件清單"
 ai_assisted: true
-ai_role: "物件的造型、位置與店名由層主指定並驗收；說明文字由 Claude 依製作紀錄與試走版整理，待層主逐字審校"
+ai_role: "物件的造型、位置與店名由層主指定並驗收；說明文字由 Claude 依製作紀錄與試走版整理，已由層主審校（2026-12-27）"
 human_curator: "@luckystar7810"
-human_reviewed: false
+human_reviewed: true
 ---
 
 # 第 69 層地圖物件清單（Floor 69 Map Objects v0.2）

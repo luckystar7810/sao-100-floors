@@ -1,9 +1,9 @@
 ---
 floor: 69
 ai_assisted: true
-ai_role: "Claude 依層主指示寫程式與 Blender 腳本、整理來源；待層主逐字審校"
+ai_role: "Claude 依層主指示寫程式與 Blender 腳本、整理來源；已由層主審校（2026-12-27）"
 human_curator: "@luckystar7810"
-human_reviewed: false
+human_reviewed: true
 ---
 
 # 第 69 層試走版：素材來源與授權

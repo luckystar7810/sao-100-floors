@@ -9,8 +9,8 @@ name_zh: "第 69 層：敗兵殿"
 name_en: "Floor 69: Hall of Fallen Arms"
 human_curator: "@luckystar7810"
 ai_assisted: true
-ai_role: "Claude 從試走版匯出座標並整理說明；地點與配置由層主指定，待層主逐字審校"
-human_reviewed: false
+ai_role: "Claude 從試走版匯出座標並整理說明；地點與配置由層主指定，已由層主審校（2026-12-27）"
+human_reviewed: true
 
 coordinate_system:
   origin: "hearth_tower"
